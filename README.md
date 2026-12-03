@@ -6,6 +6,8 @@
 
 [![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-a855f7?style=for-the-badge)](https://arrobaaas.github.io/segundo-cerebro/web/)
 
+[![Construir grafo](https://github.com/arrobaaas/segundo-cerebro/actions/workflows/construir-grafo.yml/badge.svg)](https://github.com/arrobaaas/segundo-cerebro/actions/workflows/construir-grafo.yml)
+
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?logo=javascript&logoColor=black)
 ![Three.js](https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs&logoColor=white)
@@ -34,7 +36,8 @@
 - [Formato de los datos](#formato-de-los-datos)
 - [Seguridad](#seguridad)
 - [Hoja de ruta](#hoja-de-ruta)
-- [Licencia](#licencia)
+- [Autor, licencia y uso de IA](#autor-licencia-y-uso-de-ia)
+- [English summary](#english-summary)
 
 ## El problema
 
@@ -332,12 +335,26 @@ terceros. Si sospechas que se filtró el token de Claude: `claude setup-token` y
 - [ ] Control deslizante del umbral de similitud en la web
 - [ ] Exportar un plan de desarrollo como *issues* de GitHub
 
-## Licencia
+## Autor, licencia y uso de IA
+
+Proyecto personal de **Nicolás Reyes Orellana** ([@arrobaaas](https://github.com/arrobaaas)). Portafolio: https://arrobaaas.github.io
+
+Usé **Claude Code** como asistente de programación (los commits en los que participó lo indican con `Co-Authored-By`). Revisé, probé y entendí cada cambio antes de integrarlo.
+
+### Licencia
 
 Distribuido bajo la licencia **MIT**: puedes usar, copiar, modificar y distribuir el código
 libremente, manteniendo el aviso de copyright. Ver [`LICENSE`](LICENSE).
 
 Las librerías de `web/vendor/` conservan sus propias licencias.
+
+## English summary
+
+**Segundo Cerebro** ("Second Brain") is a 3D knowledge graph that ingests YouTube videos, web articles and PDFs, summarizes them with Claude and turns them into project ideas.
+Nodes are linked by **semantic similarity** (multilingual sentence-transformers embeddings, calibrated threshold) instead of manual tags, and can be grouped into topic "galaxies".
+It runs with **no server of its own**: a static site on GitHub Pages, the Git repository as database and job queue, a GitHub Action for web/PDF ingestion and a local systemd service for videos.
+Security: no keys in the browser, PDFs encrypted client-side (RSA-OAEP + AES-256-GCM), all 74 Python dependencies pinned by hash, Actions pinned by SHA and a pre-commit hook against secrets.
+Live demo: https://arrobaaas.github.io/segundo-cerebro/web/
 
 ---
 
